@@ -1,0 +1,308 @@
+:root {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #e5e7eb;
+  background: #0b1220;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0b1220 0%, #111827 100%);
+}
+
+button,
+input,
+a {
+  font: inherit;
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 0.9rem 1.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+  background: #f97316;
+  color: white;
+  font-weight: 600;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.secondary-btn,
+.primary-btn,
+.topbar nav a,
+.brand {
+  text-decoration: none;
+  color: white;
+}
+
+.primary-btn {
+  background: #f97316;
+  border-radius: 12px;
+  padding: 0.9rem 1.2rem;
+  display: inline-block;
+}
+
+.secondary-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 0.9rem 1.2rem;
+  display: inline-block;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.2rem 1.5rem;
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+
+.topbar nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.content-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.hero-section {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 2rem;
+  min-height: 60vh;
+  align-items: center;
+}
+
+.eyebrow {
+  color: #fdba74;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.12rem;
+}
+
+.hero-copy h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.05;
+  margin: 0.8rem 0;
+}
+
+.hero-copy p {
+  color: #cbd5e1;
+  font-size: 1.1rem;
+  max-width: 580px;
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.hero-panel {
+  display: grid;
+  gap: 1rem;
+}
+
+.mini-card,
+.restaurant-card,
+.checkout-panel,
+.auth-card,
+.order-card {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 18px;
+  box-shadow: 0 15px 35px rgba(2, 6, 23, 0.25);
+}
+
+.mini-card {
+  padding: 1.2rem 1.4rem;
+  color: #e2e8f0;
+}
+
+.grid-layout {
+  display: grid;
+  grid-template-columns: 1.8fr 0.9fr;
+  gap: 1.5rem;
+}
+
+.restaurants-panel {
+  display: grid;
+  gap: 1rem;
+}
+
+.restaurant-card {
+  padding: 1.25rem;
+}
+
+.restaurant-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.restaurant-header h3,
+.order-card h3,
+.auth-card h2,
+.checkout-panel h3,
+.orders-panel h2 {
+  margin-top: 0;
+}
+
+.restaurant-header p {
+  margin: 0.2rem 0 0;
+  color: #cbd5e1;
+}
+
+.menu-list {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.menu-item strong,
+.menu-item small {
+  display: block;
+}
+
+.menu-item small {
+  color: #cbd5e1;
+  margin-top: 0.2rem;
+}
+
+.menu-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(30, 41, 59, 0.9);
+  border-radius: 999px;
+  padding: 0.2rem 0.35rem;
+}
+
+.qty-controls button {
+  padding: 0.3rem 0.55rem;
+  font-size: 1.1rem;
+  background: #1f2937;
+}
+
+.checkout-panel,
+.auth-card,
+.order-card,
+.orders-panel {
+  padding: 1.25rem;
+}
+
+.checkout-panel {
+  height: fit-content;
+}
+
+.cart-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.cart-list li,
+.totals,
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.totals {
+  margin: 1rem 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.auth-card {
+  max-width: 440px;
+  margin: 0 auto;
+  display: grid;
+  gap: 1rem;
+}
+
+.auth-card label {
+  display: grid;
+  gap: 0.5rem;
+  color: #dbeafe;
+}
+
+.auth-card input {
+  width: 100%;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 10px;
+  padding: 0.8rem 0.9rem;
+  background: #0f172a;
+  color: white;
+}
+
+.error-text {
+  color: #fca5a5;
+  margin: 0;
+}
+
+.orders-panel {
+  display: grid;
+  gap: 1rem;
+}
+
+.order-card {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.order-card p,
+.order-card small {
+  margin: 0;
+  color: #cbd5e1;
+}

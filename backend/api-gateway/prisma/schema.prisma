@@ -1,0 +1,78 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id    String     @id @default(cuid())
+  email String     @unique
+  password String
+  fullName String
+  role  UserRole   @default(CUSTOMER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  orders    Order[]
+}
+
+enum UserRole {
+  CUSTOMER
+  RESTAURANT
+  ADMIN
+}
+
+model Restaurant {
+  id    String     @id @default(cuid())
+  name  String
+  cuisine String
+  rating Float
+  deliveryTime Int
+  isOpen Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  menu      MenuItem[]
+  orders    Order[]
+}
+
+model MenuItem {
+  id    String     @id @default(cuid())
+  name  String
+  description String
+  price Float
+  category String
+  restaurantId String
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([restaurantId])
+}
+
+model Order {
+  id    String     @id @default(cuid())
+  customerId String
+  customer User @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  restaurantId String
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  items String @db.Text // JSON array stored as text
+  status OrderStatus @default(PENDING)
+  total Float
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([customerId])
+  @@index([restaurantId])
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PREPARING
+  READY
+  DELIVERED
+  CANCELLED
+}

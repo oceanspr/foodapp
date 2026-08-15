@@ -1,0 +1,32 @@
+{
+  "name": "foodapp",
+  "version": "0.1.0",
+  "description": "A modern food ordering application with microservices architecture",
+  "private": true,
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "workspaces": [
+    "backend/api-gateway",
+    "backend/services/user-service",
+    "backend/services/restaurant-service",
+    "backend/services/order-service",
+    "backend/services/payment-service",
+    "backend/shared",
+    "frontend"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "build": "npm run build --workspaces",
+    "lint": "npm run lint --workspaces",
+    "format": "npm run format --workspaces",
+    "test": "npm run test --workspaces",
+    "test:coverage": "npm run test:coverage --workspaces",
+    "dev": "docker-compose up --build",
+    "dev:down": "docker-compose down",
+    "dev:logs": "docker-compose logs -f"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

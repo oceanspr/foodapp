@@ -1,0 +1,82 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: foodapp-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: foodapp
+      POSTGRES_USER: foodapp
+      POSTGRES_PASSWORD: foodapp
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U foodapp -d foodapp']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api-gateway:
+    build:
+      context: ./backend/api-gateway
+    container_name: foodapp-api-gateway
+    restart: unless-stopped
+    ports:
+      - '3000:3000'
+    environment:
+      NODE_ENV: development
+      API_GATEWAY_PORT: 3000
+      CORS_ORIGIN: http://localhost:5173
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  user-service:
+    build:
+      context: ./backend/services/user-service
+    container_name: foodapp-user-service
+    restart: unless-stopped
+    ports:
+      - '3001:3001'
+    environment:
+      NODE_ENV: development
+      USER_SERVICE_PORT: 3001
+
+  restaurant-service:
+    build:
+      context: ./backend/services/restaurant-service
+    container_name: foodapp-restaurant-service
+    restart: unless-stopped
+    ports:
+      - '3002:3002'
+    environment:
+      NODE_ENV: development
+      RESTAURANT_SERVICE_PORT: 3002
+
+  order-service:
+    build:
+      context: ./backend/services/order-service
+    container_name: foodapp-order-service
+    restart: unless-stopped
+    ports:
+      - '3003:3003'
+    environment:
+      NODE_ENV: development
+      ORDER_SERVICE_PORT: 3003
+
+  payment-service:
+    build:
+      context: ./backend/services/payment-service
+    container_name: foodapp-payment-service
+    restart: unless-stopped
+    ports:
+      - '3004:3004'
+    environment:
+      NODE_ENV: development
+      PAYMENT_SERVICE_PORT: 3004
+
+volumes:
+  postgres_data:

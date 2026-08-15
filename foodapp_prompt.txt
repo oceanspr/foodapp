@@ -1,0 +1,39 @@
+I need you to scaffold a food ordering app in this folder. Use the attached architecture in addition to whatever you might find useful for inclusion. 
+
+Build a unified RegTech compliance hub prototype using microservices architecture.
+
+Requirements:
+1. Central Compliance Hub (shared data layer)
+   - Use DynamoDB (or SQL equivalent) for storing KYC records, fraud alerts, regulatory reports, and policy updates.
+   - Ensure audit trails and immutable logs.
+
+2. Microservices Modules:
+   - KYC Verification Service:
+     * Identity checks, biometrics, document validation.
+   - Fraud Detection Service:
+     * Transaction anomaly detection using simple ML rules.
+   - Reporting Service:
+     * Generate regulator-ready reports in JSON/CSV format.
+   - Policy Monitoring Service:
+     * NLP engine to parse regulatory updates and adjust compliance rules.
+
+3. API Gateway:
+   - Secure communication between services and external stakeholders.
+   - REST endpoints for each module.
+
+4. Security Layer:
+   - Role-based access control.
+   - HTTPS enabled.
+   - Secrets stored securely.
+
+5. Deployment:
+   - Containerize each service with Docker.
+   - Provide configuration for ECS Fargate or Elastic Beanstalk.
+   - Ensure compatibility with AWS Free Tier.
+
+Deliverables:
+- Source code structure with separate folders for each microservice.
+- Dockerfiles for each service.
+- Example API Gateway configuration.
+- Sample DynamoDB schema.
+- Basic CloudWatch logging setup.
