@@ -20,6 +20,7 @@ services:
       retries: 5
 
   api-gateway:
+  postgresql://foodapp:foodapp@postgres:5432/foodapp
     build:
       context: ./backend/api-gateway
     container_name: foodapp-api-gateway
@@ -29,7 +30,7 @@ services:
     environment:
       NODE_ENV: development
       API_GATEWAY_PORT: 3000
-      CORS_ORIGIN: http://localhost:5173
+      CORS_ORIGIN: postgres
     depends_on:
       postgres:
         condition: service_healthy
